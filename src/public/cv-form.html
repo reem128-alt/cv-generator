@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Generator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        font-size: 1.1em;
+        opacity: 0.9;
+      }
+
+      .form-container {
+        padding: 40px;
+      }
+
+      .form-section {
+        margin-bottom: 40px;
+        padding: 25px;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        background: #fafafa;
+      }
+
+      .form-section h3 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 10px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .form-row-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #34495e;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s ease;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .checkbox-group input[type="checkbox"] {
+        width: auto;
+      }
+
+      .add-btn,
+      .remove-btn {
+        background: #3498db;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 0.3s ease;
+      }
+
+      .add-btn:hover {
+        background: #2980b9;
+      }
+
+      .remove-btn {
+        background: #e74c3c;
+      }
+
+      .remove-btn:hover {
+        background: #c0392b;
+      }
+
+      .dynamic-item {
+        border: 1px solid #ddd;
+        padding: 20px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        background: white;
+        position: relative;
+      }
+
+      .remove-item-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #e74c3c;
+        color: white;
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .submit-btn {
+        background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .loading {
+        display: none;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 10px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .success-message {
+        display: none;
+        background: #d4edda;
+        color: #155724;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+        border: 1px solid #c3e6cb;
+      }
+
+      .error-message {
+        display: none;
+        background: #f8d7da;
+        color: #721c24;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+        border: 1px solid #f5c6cb;
+      }
+
+      @media (max-width: 768px) {
+        .form-row,
+        .form-row-3 {
+          grid-template-columns: 1fr;
+        }
+
+        .form-container {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>📄 CV Generator</h1>
+        <p>Create a professional CV in minutes</p>
+      </div>
+
+      <div class="form-container">
+        <form id="cvForm">
+          <!-- Personal Information -->
+          <div class="form-section">
+            <h3>👤 Personal Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName" />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="title">Professional Title *</label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="e.g., Software Developer, Marketing Manager"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="summary">Professional Summary *</label>
+              <textarea
+                id="summary"
+                name="summary"
+                placeholder="Write a brief summary of your professional background and key achievements..."
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="form-section">
+            <h3>📞 Contact Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone *</label>
+                <input type="tel" id="phone" name="phone" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city" name="city" required />
+              </div>
+              <div class="form-group">
+                <label for="country">Country *</label>
+                <input type="text" id="country" name="country" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address">Address *</label>
+              <input type="text" id="address" name="address" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="linkedin">LinkedIn URL</label>
+                <input type="url" id="linkedin" name="linkedin" />
+              </div>
+              <div class="form-group">
+                <label for="github">GitHub URL</label>
+                <input type="url" id="github" name="github" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience -->
+          <div class="form-section">
+            <h3>💼 Professional Experience</h3>
+            <div id="experienceContainer">
+              <div class="dynamic-item">
+                <button
+                  type="button"
+                  class="remove-item-btn"
+                  onclick="removeExperience(this)"
+                >
+                  ×
+                </button>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Company *</label>
+                    <input type="text" name="experience[0][company]" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Position *</label>
+                    <input
+                      type="text"
+                      name="experience[0][position]"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Start Date *</label>
+                    <input
+                      type="month"
+                      name="experience[0][startDate]"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>End Date</label>
+                    <input type="month" name="experience[0][endDate]" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="checkbox-group">
+                    <input
+                      type="checkbox"
+                      name="experience[0][current]"
+                      id="exp0current"
+                    />
+                    <label for="exp0current">I currently work here</label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Description *</label>
+                  <textarea
+                    name="experience[0][description]"
+                    placeholder="Describe your role and key achievements..."
+                    required
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-btn" onclick="addExperience()">
+              + Add Experience
+            </button>
+          </div>
+
+          <!-- Education -->
+          <div class="form-section">
+            <h3>🎓 Education</h3>
+            <div id="educationContainer">
+              <div class="dynamic-item">
+                <button
+                  type="button"
+                  class="remove-item-btn"
+                  onclick="removeEducation(this)"
+                >
+                  ×
+                </button>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Institution *</label>
+                    <input
+                      type="text"
+                      name="education[0][institution]"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>Degree *</label>
+                    <input type="text" name="education[0][degree]" required />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Field of Study *</label>
+                    <input type="text" name="education[0][field]" required />
+                  </div>
+                  <div class="form-group">
+                    <label>GPA (Optional)</label>
+                    <input
+                      type="text"
+                      name="education[0][gpa]"
+                      placeholder="e.g., 3.8/4.0"
+                    />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Start Date *</label>
+                    <input
+                      type="month"
+                      name="education[0][startDate]"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>End Date</label>
+                    <input type="month" name="education[0][endDate]" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="checkbox-group">
+                    <input
+                      type="checkbox"
+                      name="education[0][current]"
+                      id="edu0current"
+                    />
+                    <label for="edu0current"
+                      >I am currently studying here</label
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-btn" onclick="addEducation()">
+              + Add Education
+            </button>
+          </div>
+
+          <!-- Skills -->
+          <div class="form-section">
+            <h3>🛠️ Skills</h3>
+            <div id="skillsContainer">
+              <div class="dynamic-item">
+                <button
+                  type="button"
+                  class="remove-item-btn"
+                  onclick="removeSkill(this)"
+                >
+                  ×
+                </button>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Skill Name *</label>
+                    <input type="text" name="skills[0][name]" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Level *</label>
+                    <select name="skills[0][level]" required>
+                      <option value="">Select Level</option>
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate">Intermediate</option>
+                      <option value="Advanced">Advanced</option>
+                      <option value="Expert">Expert</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-btn" onclick="addSkill()">
+              + Add Skill
+            </button>
+          </div>
+
+          <!-- Languages -->
+          <div class="form-section">
+            <h3>🌍 Languages</h3>
+            <div id="languagesContainer">
+              <div class="dynamic-item">
+                <button
+                  type="button"
+                  class="remove-item-btn"
+                  onclick="removeLanguage(this)"
+                >
+                  ×
+                </button>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Language *</label>
+                    <input type="text" name="languages[0][name]" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Level *</label>
+                    <select name="languages[0][level]" required>
+                      <option value="">Select Level</option>
+                      <option value="Basic">Basic</option>
+                      <option value="Intermediate">Intermediate</option>
+                      <option value="Advanced">Advanced</option>
+                      <option value="Native">Native</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-btn" onclick="addLanguage()">
+              + Add Language
+            </button>
+          </div>
+
+          <!-- Certifications -->
+          <div class="form-section">
+            <h3>🏆 Certifications</h3>
+            <div id="certificationsContainer">
+              <div class="dynamic-item">
+                <button
+                  type="button"
+                  class="remove-item-btn"
+                  onclick="removeCertification(this)"
+                >
+                  ×
+                </button>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Certification Name *</label>
+                    <input
+                      type="text"
+                      name="certifications[0][name]"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>Issuer *</label>
+                    <input
+                      type="text"
+                      name="certifications[0][issuer]"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Date Obtained *</label>
+                    <input
+                      type="month"
+                      name="certifications[0][date]"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>Expiry Date (Optional)</label>
+                    <input type="month" name="certifications[0][expiryDate]" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-btn" onclick="addCertification()">
+              + Add Certification
+            </button>
+          </div>
+
+          <button type="submit" class="submit-btn">🚀 Generate CV</button>
+        </form>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Generating your CV...</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+          <h3>✅ CV Generated Successfully!</h3>
+          <p>Your CV has been created and is ready for download.</p>
+          <a
+            id="downloadLink"
+            href="#"
+            class="submit-btn"
+            style="
+              display: inline-block;
+              text-decoration: none;
+              margin-top: 10px;
+            "
+            >📥 Download PDF</a
+          >
+        </div>
+
+        <div class="error-message" id="errorMessage">
+          <h3>❌ Error</h3>
+          <p id="errorText">Something went wrong. Please try again.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let experienceCount = 1;
+      let educationCount = 1;
+      let skillsCount = 1;
+      let languagesCount = 1;
+      let certificationsCount = 1;
+
+      function addExperience() {
+        const container = document.getElementById("experienceContainer");
+        const newItem = document.createElement("div");
+        newItem.className = "dynamic-item";
+        newItem.innerHTML = `
+                <button type="button" class="remove-item-btn" onclick="removeExperience(this)">×</button>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Company *</label>
+                        <input type="text" name="experience[${experienceCount}][company]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Position *</label>
+                        <input type="text" name="experience[${experienceCount}][position]" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date *</label>
+                        <input type="month" name="experience[${experienceCount}][startDate]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="month" name="experience[${experienceCount}][endDate]">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" name="experience[${experienceCount}][current]" id="exp${experienceCount}current">
+                        <label for="exp${experienceCount}current">I currently work here</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea name="experience[${experienceCount}][description]" placeholder="Describe your role and key achievements..." required></textarea>
+                </div>
+            `;
+        container.appendChild(newItem);
+        experienceCount++;
+      }
+
+      function addEducation() {
+        const container = document.getElementById("educationContainer");
+        const newItem = document.createElement("div");
+        newItem.className = "dynamic-item";
+        newItem.innerHTML = `
+                <button type="button" class="remove-item-btn" onclick="removeEducation(this)">×</button>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Institution *</label>
+                        <input type="text" name="education[${educationCount}][institution]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Degree *</label>
+                        <input type="text" name="education[${educationCount}][degree]" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Field of Study *</label>
+                        <input type="text" name="education[${educationCount}][field]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>GPA (Optional)</label>
+                        <input type="text" name="education[${educationCount}][gpa]" placeholder="e.g., 3.8/4.0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date *</label>
+                        <input type="month" name="education[${educationCount}][startDate]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="month" name="education[${educationCount}][endDate]">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" name="education[${educationCount}][current]" id="edu${educationCount}current">
+                        <label for="edu${educationCount}current">I am currently studying here</label>
+                    </div>
+                </div>
+            `;
+        container.appendChild(newItem);
+        educationCount++;
+      }
+
+      function addSkill() {
+        const container = document.getElementById("skillsContainer");
+        const newItem = document.createElement("div");
+        newItem.className = "dynamic-item";
+        newItem.innerHTML = `
+                <button type="button" class="remove-item-btn" onclick="removeSkill(this)">×</button>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Skill Name *</label>
+                        <input type="text" name="skills[${skillsCount}][name]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Level *</label>
+                        <select name="skills[${skillsCount}][level]" required>
+                            <option value="">Select Level</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                            <option value="Expert">Expert</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+        container.appendChild(newItem);
+        skillsCount++;
+      }
+
+      function addLanguage() {
+        const container = document.getElementById("languagesContainer");
+        const newItem = document.createElement("div");
+        newItem.className = "dynamic-item";
+        newItem.innerHTML = `
+                <button type="button" class="remove-item-btn" onclick="removeLanguage(this)">×</button>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Language *</label>
+                        <input type="text" name="languages[${languagesCount}][name]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Level *</label>
+                        <select name="languages[${languagesCount}][level]" required>
+                            <option value="">Select Level</option>
+                            <option value="Basic">Basic</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                            <option value="Native">Native</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+        container.appendChild(newItem);
+        languagesCount++;
+      }
+
+      function addCertification() {
+        const container = document.getElementById("certificationsContainer");
+        const newItem = document.createElement("div");
+        newItem.className = "dynamic-item";
+        newItem.innerHTML = `
+                <button type="button" class="remove-item-btn" onclick="removeCertification(this)">×</button>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Certification Name *</label>
+                        <input type="text" name="certifications[${certificationsCount}][name]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Issuer *</label>
+                        <input type="text" name="certifications[${certificationsCount}][issuer]" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date Obtained *</label>
+                        <input type="month" name="certifications[${certificationsCount}][date]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Expiry Date (Optional)</label>
+                        <input type="month" name="certifications[${certificationsCount}][expiryDate]">
+                    </div>
+                </div>
+            `;
+        container.appendChild(newItem);
+        certificationsCount++;
+      }
+
+      function removeExperience(button) {
+        button.parentElement.remove();
+      }
+
+      function removeEducation(button) {
+        button.parentElement.remove();
+      }
+
+      function removeSkill(button) {
+        button.parentElement.remove();
+      }
+
+      function removeLanguage(button) {
+        button.parentElement.remove();
+      }
+
+      function removeCertification(button) {
+        button.parentElement.remove();
+      }
+
+      document
+        .getElementById("cvForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(this);
+          const data = {};
+
+          // Convert FormData to structured object
+          for (let [key, value] of formData.entries()) {
+            const keys = key.split(/[\[\]]/).filter((k) => k);
+            let current = data;
+
+            for (let i = 0; i < keys.length - 1; i++) {
+              if (!current[keys[i]]) {
+                current[keys[i]] = {};
+              }
+              current = current[keys[i]];
+            }
+
+            if (keys[keys.length - 1] === "current") {
+              current[keys[keys.length - 1]] = true;
+            } else {
+              current[keys[keys.length - 1]] = value;
+            }
+          }
+
+          // Structure the data according to our schema
+          const cvData = {
+            personalInfo: {
+              firstName: data.firstName,
+              lastName: data.lastName,
+              title: data.title,
+              summary: data.summary,
+              contact: {
+                email: data.email,
+                phone: data.phone,
+                address: data.address,
+                city: data.city,
+                country: data.country,
+                linkedin: data.linkedin || undefined,
+                github: data.github || undefined,
+                website: data.website || undefined,
+              },
+            },
+            experience: Object.values(data.experience || {}),
+            education: Object.values(data.education || {}),
+            skills: Object.values(data.skills || {}),
+            languages: Object.values(data.languages || {}),
+            certifications: Object.values(data.certifications || {}),
+          };
+
+          // Show loading
+          document.getElementById("loading").style.display = "block";
+          document.getElementById("successMessage").style.display = "none";
+          document.getElementById("errorMessage").style.display = "none";
+
+          try {
+            console.log("Sending CV data:", cvData);
+
+            const response = await fetch("/api/cv/create", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(cvData),
+            });
+
+            const result = await response.json();
+            console.log("Server response:", result);
+
+            if (result.success) {
+              document.getElementById("loading").style.display = "none";
+              document.getElementById("successMessage").style.display = "block";
+              document.getElementById("downloadLink").href = result.pdfPath;
+            } else {
+              console.error("Server error:", result);
+              throw new Error(result.message || "Failed to create CV");
+            }
+          } catch (error) {
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("errorMessage").style.display = "block";
+            document.getElementById("errorText").textContent = error.message;
+          }
+        });
+    </script>
+  </body>
+</html>

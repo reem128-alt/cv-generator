@@ -1,0 +1,115 @@
+{
+  "personalInfo": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "title": "Senior Software Developer",
+    "summary": "Experienced software developer with 5+ years of expertise in full-stack development, specializing in React, Node.js, and cloud technologies. Proven track record of delivering scalable applications and leading development teams.",
+    "contact": {
+      "email": "john.doe@email.com",
+      "phone": "+1 (555) 123-4567",
+      "address": "123 Main Street",
+      "city": "San Francisco",
+      "country": "United States",
+      "linkedin": "https://linkedin.com/in/johndoe",
+      "github": "https://github.com/johndoe",
+      "website": "https://johndoe.dev"
+    }
+  },
+  "experience": [
+    {
+      "company": "TechCorp Inc.",
+      "position": "Senior Software Developer",
+      "startDate": "2021-03",
+      "endDate": "2024-01",
+      "current": false,
+      "description": "Led development of microservices architecture serving 100k+ users. Implemented CI/CD pipelines reducing deployment time by 60%. Mentored junior developers and conducted code reviews."
+    },
+    {
+      "company": "StartupXYZ",
+      "position": "Full Stack Developer",
+      "startDate": "2019-06",
+      "endDate": "2021-02",
+      "current": false,
+      "description": "Built responsive web applications using React and Node.js. Collaborated with design team to implement pixel-perfect UIs. Optimized database queries improving performance by 40%."
+    },
+    {
+      "company": "Innovation Labs",
+      "position": "Software Developer",
+      "startDate": "2024-02",
+      "current": true,
+      "description": "Developing cutting-edge AI-powered applications using modern tech stack. Working on machine learning integration and real-time data processing systems."
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of California, Berkeley",
+      "degree": "Bachelor of Science",
+      "field": "Computer Science",
+      "startDate": "2015-09",
+      "endDate": "2019-05",
+      "current": false,
+      "gpa": "3.8/4.0"
+    }
+  ],
+  "skills": [
+    {
+      "name": "JavaScript",
+      "level": "Expert"
+    },
+    {
+      "name": "React",
+      "level": "Advanced"
+    },
+    {
+      "name": "Node.js",
+      "level": "Advanced"
+    },
+    {
+      "name": "TypeScript",
+      "level": "Advanced"
+    },
+    {
+      "name": "Python",
+      "level": "Intermediate"
+    },
+    {
+      "name": "AWS",
+      "level": "Intermediate"
+    },
+    {
+      "name": "Docker",
+      "level": "Intermediate"
+    },
+    {
+      "name": "PostgreSQL",
+      "level": "Advanced"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "Spanish",
+      "level": "Intermediate"
+    },
+    {
+      "name": "French",
+      "level": "Basic"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Solutions Architect",
+      "issuer": "Amazon Web Services",
+      "date": "2023-08",
+      "expiryDate": "2026-08"
+    },
+    {
+      "name": "Certified Kubernetes Administrator",
+      "issuer": "Cloud Native Computing Foundation",
+      "date": "2022-11"
+    }
+  ]
+}
